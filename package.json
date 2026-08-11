@@ -1,0 +1,52 @@
+{
+    "name":  "env-example-sync",
+    "version":  "0.1.0",
+    "description":  "Fail CI when process.env / import.meta.env keys used in source are missing from .env.example; warn on unused example keys.",
+    "type":  "module",
+    "main":  "./dist/index.js",
+    "types":  "./dist/index.d.ts",
+    "bin":  {
+                "env-example-sync":  "./bin/env-example-sync.js"
+            },
+    "exports":  {
+                    ".":  {
+                              "types":  "./dist/index.d.ts",
+                              "import":  "./dist/index.js"
+                          }
+                },
+    "files":  [
+                  "dist",
+                  "bin",
+                  "action.yml",
+                  "LICENSE",
+                  "README.md"
+              ],
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "scripts":  {
+                    "build":  "tsc -p tsconfig.json",
+                    "test":  "npm run build \u0026\u0026 node --test dist/tests/sync.test.js",
+                    "cli":  "node bin/env-example-sync.js",
+                    "prepublishOnly":  "npm run build"
+                },
+    "keywords":  [
+                     "env",
+                     "dotenv",
+                     "env-example",
+                     "process.env",
+                     "import.meta.env",
+                     "ci",
+                     "lint"
+                 ],
+    "author":  "env-example-sync contributors",
+    "license":  "MIT",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/paulwalker3844/env-example-sync.git"
+                   },
+    "devDependencies":  {
+                            "@types/node":  "^20.17.0",
+                            "typescript":  "^5.7.2"
+                        }
+}

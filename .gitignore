@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+coverage/
+.nyc_output/
+
+__pycache__/
+.pytest_cache/
+.venv/
+venv/

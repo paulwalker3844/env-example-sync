@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: ["20", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: CLI help
+        run: node bin/env-example-sync.js --help
+
+      - name: Fixture demo (synced should pass)
+        run: node bin/env-example-sync.js fixtures/synced
+
+      - name: Fixture demo (missing-key should fail)
+        shell: bash
+        run: |
+          if node bin/env-example-sync.js fixtures/missing-key; then
+            echo "expected non-zero exit for missing-key fixture" >&2
+            exit 1
+          fi
+          echo "missing-key fixture failed as expected"
